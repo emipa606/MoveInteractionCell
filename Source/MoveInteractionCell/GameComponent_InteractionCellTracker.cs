@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Verse;
 
 namespace MoveInteractionCell;
@@ -19,11 +20,11 @@ public class GameComponent_InteractionCellTracker : GameComponent
         if (Scribe.mode == LoadSaveMode.Saving || Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             var keysToRemove = new List<Thing>();
-            foreach (var pair in CustomInteractionCells)
+            foreach (var key in CustomInteractionCells.Select(pair => pair.Key))
             {
-                if (pair.Key == null || pair.Key.Destroyed)
+                if (key == null || key.Destroyed)
                 {
-                    keysToRemove.Add(pair.Key);
+                    keysToRemove.Add(key);
                 }
             }
 

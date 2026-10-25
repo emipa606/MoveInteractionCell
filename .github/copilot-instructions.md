@@ -1,40 +1,77 @@
-# GitHub Copilot Instructions for the Move Interaction Cell Mod
+# GitHub Copilot Instructions for Move Interaction Cell Mod
 
-## Overview and Purpose
+## Mod Overview and Purpose
 
-The **Move Interaction Cell** mod for RimWorld is designed to give players more control over the placement of interaction spots for workbenches and other buildable structures. This is particularly useful for efficiently organizing space in congested areas like kitchens or workshops, allowing players to rotate or relocate interaction spots for better workflow and aesthetic arrangements. The mod introduces a simple user interface feature that enables players to rotate the interaction spot of buildings with the click of a button or revert to default positions, enabling greater freedom and customization in base management.
+The **Move Interaction Cell** mod for RimWorld allows players to rotate and move the interaction spot of buildings. This mod enhances gameplay by providing greater flexibility in arranging and utilizing workbenches and other structures in the kitchen and other areas of the colony. Players can rotate the interaction spot by clicking on it, rotate in the opposite direction by holding down the Shift key, and reset the interaction spot by right-clicking.
 
 ## Key Features and Systems
 
-- **Interaction Spot Movement**: Players can click to rotate the interaction spot of any building, hold Shift to rotate in the opposite direction, and right-click to reset to the default position.
-- **UI Integration**: Adds a simple and intuitive user interface to handle interaction spot changes through in-game gizmos.
-- **Gameplay Flexibility**: Enhances base-building flexibility by allowing the rearrangement of critical interaction points, optimizing space usage and work efficiency.
+### Core Features
+
+- **Rotate Interaction Spot**: Users can rotate the interaction spot of buildings by clicking on them.
+- **Reverse Rotation**: By holding down the Shift key, users can rotate the interaction spot in the opposite direction.
+- **Reset Interaction Spot**: Right-clicking on the interaction spot resets it to its default position.
+
+### Key Systems
+
+- **GameComponent_InteractionCellTracker**: This component tracks and manages the interaction spots of buildings throughout the game.
+- **Designator_Install_SelectedUpdate**: This designator is used to update the selected building's interaction spot.
+- **Thing_Destroy**: This class handles the destruction of buildings, ensuring that their interaction spots are properly reset.
+- **Building_GetGizmos**: This class is responsible for providing the interaction cell gizmos that players can use to manipulate the interaction spots.
+- **ReferenceEqualityComparer**: A custom equality comparer used for reference types to ensure unique interaction spots.
 
 ## Coding Patterns and Conventions
 
-- **Static Utility Classes**: Many functionalities are implemented using static classes and methods for straightforward utility access across the mod.
-- **Naming Conventions**: Classes and methods follow PascalCase naming conventions for clarity and consistency with C# guidelines.
-- **GameComponent Utilization**: Core tracking functionality is encapsulated within a custom `GameComponent`, which manages interaction cell data efficiently across game sessions.
+### C# Code Conventions
 
-## XML Integration
+- **Namespace**: All classes and methods are part of the `MoveInteractionCell` namespace.
+- **Class Naming**: Classes are named using PascalCase, such as `GameComponent_InteractionCellTracker`.
+- **Method Naming**: Methods are named using camelCase, such as `ExposeData`.
+- **Comments and Documentation**: Code is well-documented with XML comments to explain the purpose and functionality of each class and method.
+- **Error Handling**: Proper error handling is implemented to ensure the mod's stability and reliability.
 
-- **Versatility through XML**: Although primarily a C# mod, the integration of XML definitions helps configure various in-game text, default settings, and potential custom object descriptors.
-- **Configuration**: Ensure XML files (if any) are laid out clearly and accurately reflect the mod's functional expectations and user interface labels.
+### XML Integration
 
-## Harmony Patching
+The mod does not include any XML files. All configuration and data management are handled through C# classes and methods.
 
-- **Harmony Use**: The mod employs Harmony for runtime patching of existing RimWorld methods, ensuring seamless integration and minimal conflict with vanilla or other modded content.
-- **Key Entries**:
-  - `Building_GetGizmos`: Implements custom gizmo logic for rotating and resetting interaction cells.
-  - `GameComponent_InteractionCellTracker`: Extends game components to track and manage interaction spot changes.
-  
-- **Patch Targets**: Ensure patch targets are precisely defined and avoid unnecessary patches to maintain game performance and reduce potential conflicts.
+### Harmony Patching
+
+The mod uses Harmony, a popular modding framework for RimWorld, to patch existing game methods and integrate new functionality. Key patches include:
+
+- **Designator_Install_SelectedUpdate.Prefix**: This patch modifies the behavior of the `Designator_Install_SelectedUpdate` class to update the interaction spot of selected buildings.
+- **Thing_Destroy.Prefix**: This patch ensures that the interaction spot of a destroyed building is properly reset.
+- **Building_GetGizmos.Postfix**: This patch adds interaction cell gizmos to buildings, allowing players to manipulate their interaction spots.
 
 ## Suggestions for Copilot
 
-- **Helper Functions**: Use Copilot to assist in writing utilities or extension methods that can generalize recurring patterns in your code, reducing redundancy and improving readability.
-- **Debugging and Logging**: Enhance debugging by suggesting additional logging functionality, especially when tracking interaction spot changes or during gameplay element integration.
-- **XML Definition Autofill**: Employ Copilot to automate repetitive XML entry definitions where applicable, ensuring they align with C# configurations and game characteristics.
-- **Harmony Patch Definition**: Use Copilot's predictive capabilities to suggest method signatures and patch frameworks, assisting in the quick establishment of new patches or debugging existing ones.
+### General Suggestions
 
-By following these guidelines, collaboration with GitHub Copilot can be greatly enhanced, making the Move Interaction Cell mod not only more efficient to work with but also more robust and user-friendly.
+- **Code Snippets**: Provide code snippets for common tasks, such as creating new gizmos, handling user input, and managing game components.
+- **Mod Integration**: Offer examples of how to integrate new features with existing game systems using Harmony patches.
+- **Debugging Tips**: Provide debugging tips and best practices for troubleshooting issues related to Harmony patches and mod integration.
+
+### Specific Suggestions
+
+- **Custom Equality Comparers**: Offer examples of custom equality comparers like `ReferenceEqualityComparer` for managing reference types.
+- **GameComponent Management**: Provide guidance on how to create and manage custom `GameComponent` classes, such as `GameComponent_InteractionCellTracker`.
+- **Interaction Spot Manipulation**: Offer code examples for rotating and resetting interaction spots, including handling user input and updating game state.
+
+## Conclusion
+
+The **Move Interaction Cell** mod is an excellent example of how Harmony patches can be used to enhance the functionality of RimWorld. By following the coding patterns and conventions outlined in this document, developers can create their own mods and integrate them seamlessly with the game's existing systems. GitHub Copilot can be a valuable tool in this process, providing code snippets, examples, and suggestions to help developers create high-quality mods.
+
+## Project Solution Guidelines
+- Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
+- Use these in-solution XML files as the primary files for reference and modification.
+- The `.github/copilot-instructions.md` file is included in the solution under the `.github` solution folder, so it should be read/modified from within the solution instead of using paths outside the solution. Update this file once only, as it and the parent-path solution reference point to the same file in this workspace.
+- When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
+- In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
+- For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
+
+
+## Hard rules (must follow)
+- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
+- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+

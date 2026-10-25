@@ -31,12 +31,7 @@ public static class MoveInteractionCell
 
     public static bool SetOverride(Thing building, bool useDummyThing = false)
     {
-        if (building == null)
-        {
-            return false;
-        }
-
-        var firstThing = building.GetInnerIfMinified();
+        var firstThing = building?.GetInnerIfMinified();
         if (firstThing == null || firstThing.def == null)
         {
             return false;
@@ -93,14 +88,14 @@ public static class MoveInteractionCell
         }
 
         var list = map.thingGrid.ThingsListAtFast(position);
-        foreach (var thing in list)
+        foreach (var def in list.Select(thing => thing.def))
         {
-            if (thing.def.passability != 0)
+            if (def.passability != 0)
             {
                 return false;
             }
 
-            var entityDefToBuild = thing.def.entityDefToBuild;
+            var entityDefToBuild = def.entityDefToBuild;
             if (entityDefToBuild != null && entityDefToBuild.passability != 0)
             {
                 return false;
