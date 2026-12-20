@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MIC.RotateCell.label>Tourner la case d'interaction</MIC.RotateCell.label>
-  <MIC.RotateCell.desc>Maintenez MAJ pour changer la rotation, clic droit pour réinitialiser</MIC.RotateCell.desc>
-  <MIC.ResetCellFail>Impossible de réinitialiser la position pour {0} : la case d'origine est bloquée</MIC.ResetCellFail>
+  <MIC.RotateCell.desc>Maintenez MAJ pour changer l'orientation, clic droit pour réinitialiser</MIC.RotateCell.desc>
+  <MIC.ResetCellFail>Impossible de réinitialiser la position de {0} : la case d'origine est bloquée</MIC.ResetCellFail>
 </LanguageData>
